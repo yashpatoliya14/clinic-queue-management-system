@@ -3,20 +3,25 @@ import Navbar from "@/components/Navbar";
 import { getRole } from "@/lib/cookie";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 
 export default function Home() {
   const router = useRouter();
-  const role = getRole();
-  if(role === "admin"){
-    router.replace("/admin");
-  }
-  if(role === "doctor"){
-    router.replace("/doctor");
-  }
-  if(role === "receptionist"){
-    router.replace("/receptionist");
-  }
+  
+  useEffect(() => {
+    const role = getRole();
+    if (!role) {
+      router.replace("/login");
+    } else if (role === "admin") {
+      router.replace("/admin");
+    } else if (role === "doctor") {
+      router.replace("/doctor");
+    } else if (role === "receptionist") {
+      router.replace("/receptionist");
+    }
+  }, [router]);
+
   const navigation = [
   {
     name: 'Dashboard',
